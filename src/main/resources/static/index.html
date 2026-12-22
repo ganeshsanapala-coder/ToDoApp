@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO APP — Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">T</span>
+        <span>TODO APP</span>
+    </a>
+    <span class="workspace-label">PERSONAL WORKSPACE</span>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">TASK MANAGEMENT</p>
+            <h1>Tasks, under control.</h1>
+            <p class="subtitle">A clear view of your work, one task at a time.</p>
+        </div>
+        <div class="date-block">
+            <span>TODAY</span>
+            <strong id="todayDate">—</strong>
+        </div>
+    </section>
+
+    <section class="stats">
+        <article class="stat">
+            <span>Total tasks</span>
+            <strong id="totalCount">0</strong>
+        </article>
+        <article class="stat">
+            <span>Pending</span>
+            <strong id="pendingCount">0</strong>
+        </article>
+        <article class="stat">
+            <span>In progress</span>
+            <strong id="progressCount">0</strong>
+        </article>
+        <article class="stat">
+            <span>Completed</span>
+            <strong id="completedCount">0</strong>
+        </article>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="layout">
+
+        <aside class="form-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow" id="formEyebrow">NEW TASK</p>
+                    <h2 id="formHeading">Create a task</h2>
+                </div>
+            </div>
+
+            <form id="taskForm">
+                <label for="title">Task title</label>
+                <input id="title" name="title" type="text"
+                       placeholder="e.g. Finish project report" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3"
+                          placeholder="What needs to be done?" required></textarea>
+
+                <label for="dueDate">Due date</label>
+                <input id="dueDate" name="dueDate" type="date" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="priority">Priority</label>
+                        <select id="priority" name="priority" required>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="status">Status</label>
+                        <select id="status" name="status" required>
+                            <option value="PENDING" selected>Pending</option>
+                            <option value="IN_PROGRESS">In progress</option>
+                            <option value="COMPLETED">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="primary-button" type="submit" id="submitButton">
+                        Create task
+                    </button>
+                    <button class="secondary-button" type="button"
+                            id="cancelEdit" hidden>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="lookup">
+                <h3>Find a task</h3>
+                <p>Look up a task using its ID.</p>
+                <form id="lookupForm" class="lookup-form">
+                    <input id="lookupId" type="number" min="1"
+                           placeholder="Task ID" required>
+                    <button type="submit" class="secondary-button">Find</button>
+                </form>
+            </div>
+        </aside>
+
+        <section class="tasks-panel">
+            <div class="tasks-heading">
+                <div>
+                    <p class="eyebrow">YOUR LIST</p>
+                    <h2>All tasks <span id="listCount">(0)</span></h2>
+                </div>
+                <button type="button" class="secondary-button"
+                        id="refreshButton">Refresh</button>
+            </div>
+
+            <div class="toolbar">
+                <input id="searchInput" type="search"
+                       placeholder="Search by title or description..."
+                       aria-label="Search tasks">
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="ALL">All statuses</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="IN_PROGRESS">In progress</option>
+                    <option value="COMPLETED">Completed</option>
+                </select>
+
+                <select id="priorityFilter" aria-label="Filter by priority">
+                    <option value="ALL">All priorities</option>
+                    <option value="HIGH">High</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="LOW">Low</option>
+                </select>
+            </div>
+
+            <div id="tasksList" class="tasks-list">
+                <div class="empty-state">
+                    <h3>Loading your tasks...</h3>
+                    <p>Your tasks will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+    <footer>
+        <span>TODO APP</span>
+        <span>Make progress, one task at a time.</span>
+    </footer>
+
+</main>
+
+
+    <!-- Task lookup popup: styled to match the existing TaskFlow theme -->
+    <div class="task-modal-overlay" id="taskModal" hidden>
+        <section class="task-modal" role="dialog" aria-modal="true"
+                 aria-labelledby="taskModalTitle">
+            <div class="task-modal-header">
+                <div>
+                    <span class="task-modal-eyebrow">TODO APP · TASK LOOKUP</span>
+                    <h2 id="taskModalTitle">Task Details</h2>
+                </div>
+                <button type="button" class="task-modal-close" id="closeTaskModal"
+                        aria-label="Close popup">&times;</button>
+            </div>
+            <div class="task-modal-body" id="taskModalContent"></div>
+            <div class="task-modal-footer">
+                <button type="button" class="primary-button" id="modalDoneButton">Done</button>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
